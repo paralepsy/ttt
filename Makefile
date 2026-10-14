@@ -22,7 +22,7 @@ $(BLD_DIR):
 	mkdir -p $(BLD_DIR)
 
 format:
-	clang-format -i $(FORMAT_FILES); \
+	clang-format -i $(FORMAT_FILES)
 
 clean:
 	rm -rf $(BLD_DIR)

@@ -1,5 +1,5 @@
 BasedOnStyle: LLVM
-ColumnLimit: 80
+ColumnLimit: 100
 IndentPPDirectives: BeforeHash
 PointerAlignment: Middle
 SortIncludes: CaseSensitive

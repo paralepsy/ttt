@@ -8,7 +8,7 @@
 #endif
 
 typedef struct ttt_args {
-  uint64_t width, height, win;
+  uint64_t rows, cols, win, players;
 } ttt_args;
 
 ttt_args ttt_args_parse(const int argc, const char * const * argv);

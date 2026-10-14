@@ -22,18 +22,21 @@ void ttt_args_help(const char * cmd) {
   puts("\t--version");
   puts("\t\tprint the version and exit");
 
-  puts("\t--width <number>");
-  puts("\t\twidth of the board");
+  puts("\t--cols <number>");
+  puts("\t\tcols to be in the board");
 
-  puts("\t--height <number>");
-  puts("\t\theight of the board");
+  puts("\t--rows <number>");
+  puts("\t\trows to be in the board");
 
   puts("\t--win <number>");
   puts("\t\tstreak needed to win");
+
+  puts("\t--players <number>");
+  puts("\t\tplayers participating");
 }
 
 ttt_args ttt_args_parse(const int argc, const char * const * argv) {
-  ttt_args args = {3, 3, 3};
+  ttt_args args = {3, 3, 3, 2};
   char * endptr = 0;
   const char * current = NULL;
   const char * next = NULL;
@@ -49,17 +52,17 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
     } else if (!strcmp(current, "--version")) {
       ttt_args_version();
       exit(EXIT_SUCCESS);
-    } else if (!strcmp(current, "--width")) {
+    } else if (!strcmp(current, "--cols")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.width = (uint64_t)strtoull(next, &endptr, 0);
+      args.cols = (uint64_t)strtoull(next, &endptr, 0);
       if (*endptr != '\0')
         goto bad_endptr;
       i++;
-    } else if (!strcmp(current, "--height")) {
+    } else if (!strcmp(current, "--rows")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.height = (uint64_t)strtoull(next, &endptr, 0);
+      args.rows = (uint64_t)strtoull(next, &endptr, 0);
       if (*endptr != '\0')
         goto bad_endptr;
       i++;
@@ -70,14 +73,21 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
       if (*endptr != '\0')
         goto bad_endptr;
       i++;
+    } else if (!strcmp(current, "--players")) {
+      if (i + 1 >= argc)
+        goto bad_argc;
+      args.players = (uint64_t)strtoull(next, &endptr, 0);
+      if (*endptr != '\0')
+        goto bad_endptr;
+      i++;
     } else {
       TTT_ERRORF("argument #%d '%s' is unrecognized", i, current);
     }
   }
 
-  if (!args.width || !args.height || !args.win) {
-    TTT_ERROR("board dimensions or win streak cannot be 0");
-  } else if (args.win > args.width && args.win > args.height) {
+  if (!args.cols || !args.rows || !args.win || !args.players) {
+    TTT_ERROR("board dimensions, win streak or player count cannot be 0");
+  } else if (args.win > args.cols && args.win > args.rows) {
     TTT_ERROR("win streak is larger than the dimensions of the board");
   }
 
@@ -87,6 +97,5 @@ bad_argc:
   TTT_ERRORF("argument #%d '%s' should be followed by a number", i, current);
 
 bad_endptr:
-  TTT_ERRORF("argument #%d '%s' should be followed by a number, got '%s'", i,
-             current, next);
+  TTT_ERRORF("argument #%d '%s' should be followed by a number, got '%s'", i, current, next);
 }
