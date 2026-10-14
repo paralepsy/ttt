@@ -1,15 +1,14 @@
-#include <stdbool.h>
-#include <stdlib.h>
-#include <stddef.h>
-#include <string.h>
-#include <stdio.h>
-
 #include "args.h"
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
 #include "util.h"
 
-void ttt_args_version(void) {
-  puts("ttt " TTT_VERSION);
-}
+void ttt_args_version(void) { puts("ttt " TTT_VERSION); }
 
 void ttt_args_help(const char * cmd) {
   ttt_args_version();
@@ -33,7 +32,7 @@ void ttt_args_help(const char * cmd) {
   puts("\t\tstreak needed to win");
 }
 
-ttt_args ttt_args_parse(const int argc, const char * const *argv) {
+ttt_args ttt_args_parse(const int argc, const char * const * argv) {
   ttt_args args = {3, 3, 3};
   char * endptr = 0;
   const char * current = NULL;
@@ -51,19 +50,25 @@ ttt_args ttt_args_parse(const int argc, const char * const *argv) {
       ttt_args_version();
       exit(EXIT_SUCCESS);
     } else if (!strcmp(current, "--width")) {
-      if (i + 1 >= argc) goto bad_argc;
+      if (i + 1 >= argc)
+        goto bad_argc;
       args.width = (uint64_t)strtoull(next, &endptr, 0);
-      if (*endptr != '\0') goto bad_endptr;
+      if (*endptr != '\0')
+        goto bad_endptr;
       i++;
     } else if (!strcmp(current, "--height")) {
-      if (i + 1 >= argc) goto bad_argc;
+      if (i + 1 >= argc)
+        goto bad_argc;
       args.height = (uint64_t)strtoull(next, &endptr, 0);
-      if (*endptr != '\0') goto bad_endptr;
+      if (*endptr != '\0')
+        goto bad_endptr;
       i++;
     } else if (!strcmp(current, "--win")) {
-      if (i + 1 >= argc) goto bad_argc;
+      if (i + 1 >= argc)
+        goto bad_argc;
       args.win = (uint64_t)strtoull(next, &endptr, 0);
-      if (*endptr != '\0') goto bad_endptr;
+      if (*endptr != '\0')
+        goto bad_endptr;
       i++;
     } else {
       TTT_ERRORF("argument #%d '%s' is unrecognized", i, current);
@@ -82,5 +87,6 @@ bad_argc:
   TTT_ERRORF("argument #%d '%s' should be followed by a number", i, current);
 
 bad_endptr:
-  TTT_ERRORF("argument #%d '%s' should be followed by a number, got '%s'", i, current, next);
+  TTT_ERRORF("argument #%d '%s' should be followed by a number, got '%s'", i,
+             current, next);
 }
