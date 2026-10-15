@@ -17,9 +17,16 @@ static inline void ttt_game_set(ttt_game * game, uintmax_t row, uintmax_t col,
 }
 
 void ttt_game_print(ttt_game * game) {
+  printf("%*s", (int)(game->len), "");
+  for (uintmax_t c = 0; c < game->args.cols; c++) {
+    putchar(' ');
+    printf("%*" PRIuMAX, (int)game->len, c + 1);
+  }
+  putchar('\n');
+
   for (uintmax_t c = 0; c < game->args.cols; c++) {
     if (!c)
-      ttt_putstr("┌");
+      printf("%*s ┌", (int)(game->len), "");
     for (uintmax_t l = 0; l < game->len; l++)
       ttt_putstr("─");
     if (c < game->args.cols - 1)
@@ -29,7 +36,7 @@ void ttt_game_print(ttt_game * game) {
   }
 
   for (uintmax_t r = 0; r < game->args.rows; r++) {
-    ttt_putstr("│");
+    printf("%*" PRIuMAX " │", (int)(game->len), r + 1);
 
     for (uintmax_t c = 0; c < game->args.cols; c++) {
       if (!ttt_game_get(game, r, c))
@@ -46,7 +53,7 @@ void ttt_game_print(ttt_game * game) {
     if (r < game->args.rows - 1) {
       for (uintmax_t c = 0; c < game->args.cols; c++) {
         if (!c)
-          ttt_putstr("├");
+          printf("%*s ├", (int)(game->len), "");
         for (uintmax_t l = 0; l < game->len; l++)
           ttt_putstr("─");
         if (c < game->args.cols - 1)
@@ -57,7 +64,7 @@ void ttt_game_print(ttt_game * game) {
     } else {
       for (uintmax_t c = 0; c < game->args.cols; c++) {
         if (!c)
-          ttt_putstr("└");
+          printf("%*s └", (int)(game->len), "");
         for (uintmax_t l = 0; l < game->len; l++)
           ttt_putstr("─");
         if (c < game->args.cols - 1)
@@ -135,7 +142,6 @@ void ttt_game_loop(ttt_game * game) {
       goto bad_input;
     if (game->row > game->args.rows)
       goto out_of_bounds;
-    putchar('\n');
 
     ttt_putstr("your move's col... ");
     if (scanf("%" SCNuMAX "", &game->col) != 1)
