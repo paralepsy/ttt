@@ -4,6 +4,7 @@ SRC_DIR := src
 BLD_DIR := build
 
 TARGET := $(BLD_DIR)/ttt
+PREFIX := /usr/local/bin
 
 SRCS := $(wildcard $(SRC_DIR)/*.c)
 OBJS := $(patsubst $(SRC_DIR)/%.c, $(BLD_DIR)/%.o, $(SRCS))
@@ -27,4 +28,12 @@ $(BLD_DIR):
 clean:
 	rm -rf $(BLD_DIR)
 
-.PHONY: all clean format
+install: $(TARGET)
+	mkdir -p $(PREFIX)
+	cp $(TARGET) $(PREFIX)/ttt
+	chmod 755 $(PREFIX)/ttt
+
+uninstall:
+	rm -f $(PREFIX)/ttt
+
+.PHONY: all clean format install uninstall
