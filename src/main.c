@@ -9,7 +9,7 @@
 int main(const int argc, const char * const * argv) {
   ttt_game game = {.args = ttt_args_parse(argc, argv)};
   game.len = snprintf(NULL, 0, "%zu", game.args.players);
-  game.grid = calloc(game.args.rows * game.args.cols, sizeof(size_t));
+  game.grid = calloc(game.args.rows * game.args.cols, sizeof(uintmax_t));
   if (!game.grid) {
     TTT_ERROR("failed to allocate memory for grid");
   }

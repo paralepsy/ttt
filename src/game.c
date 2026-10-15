@@ -11,10 +11,10 @@
   (GAME)->grid[(ROW) * (GAME)->args.cols + (COL)] = (NEW)
 
 void ttt_game_print(ttt_game * game) {
-  for (size_t c = 0; c < game->args.cols; c++) {
+  for (uintmax_t c = 0; c < game->args.cols; c++) {
     if (!c)
       TTT_PUTSTR("┌");
-    for (size_t l = 0; l < game->len; l++)
+    for (uintmax_t l = 0; l < game->len; l++)
       TTT_PUTSTR("─");
     if (c < game->args.cols - 1)
       TTT_PUTSTR("┬");
@@ -22,12 +22,12 @@ void ttt_game_print(ttt_game * game) {
       TTT_PUTSTR("┐\n");
   }
 
-  for (size_t r = 0; r < game->args.rows; r++) {
+  for (uintmax_t r = 0; r < game->args.rows; r++) {
     TTT_PUTSTR("│");
 
-    for (size_t c = 0; c < game->args.cols; c++) {
+    for (uintmax_t c = 0; c < game->args.cols; c++) {
       if (!TTT_GAME_GET(game, r, c))
-        for (size_t l = 0; l < game->len; l++)
+        for (uintmax_t l = 0; l < game->len; l++)
           putchar(' ');
       else
         printf("%*zu", (int)game->len, TTT_GAME_GET(game, r, c));
@@ -37,10 +37,10 @@ void ttt_game_print(ttt_game * game) {
     putchar('\n');
 
     if (r < game->args.rows - 1) {
-      for (size_t c = 0; c < game->args.cols; c++) {
+      for (uintmax_t c = 0; c < game->args.cols; c++) {
         if (!c)
           TTT_PUTSTR("├");
-        for (size_t l = 0; l < game->len; l++)
+        for (uintmax_t l = 0; l < game->len; l++)
           TTT_PUTSTR("─");
         if (c < game->args.cols - 1)
           TTT_PUTSTR("┼");
@@ -48,10 +48,10 @@ void ttt_game_print(ttt_game * game) {
           TTT_PUTSTR("┤\n");
       }
     } else {
-      for (size_t c = 0; c < game->args.cols; c++) {
+      for (uintmax_t c = 0; c < game->args.cols; c++) {
         if (!c)
           TTT_PUTSTR("└");
-        for (size_t l = 0; l < game->len; l++)
+        for (uintmax_t l = 0; l < game->len; l++)
           TTT_PUTSTR("─");
         if (c < game->args.cols - 1)
           TTT_PUTSTR("┴");
@@ -65,11 +65,11 @@ void ttt_game_print(ttt_game * game) {
 void ttt_game_check(ttt_game * game) {
   static const int8_t dr[] = {0, 1, 1, 1};
   static const int8_t dc[] = {1, 0, 1, -1};
-  static size_t count = 0;
-  static size_t player = 0;
+  static uintmax_t count = 0;
+  static uintmax_t player = 0;
 
-  for (size_t r = 0; r < game->args.rows; r++) {
-    for (size_t c = 0; c < game->args.cols; c++) {
+  for (uintmax_t r = 0; r < game->args.rows; r++) {
+    for (uintmax_t c = 0; c < game->args.cols; c++) {
       player = TTT_GAME_GET(game, r, c);
       if (!player)
         continue;
@@ -77,14 +77,14 @@ void ttt_game_check(ttt_game * game) {
       for (uint8_t d = 0; d < 4; d++) {
         count = 1;
 
-        for (size_t w = 1; w < game->args.win; w++) {
+        for (uintmax_t w = 1; w < game->args.win; w++) {
           ptrdiff_t nr = (ptrdiff_t)r + dr[d] * (ptrdiff_t)w;
           ptrdiff_t nc = (ptrdiff_t)c + dc[d] * (ptrdiff_t)w;
 
-          if (nr < 0 || nc < 0 || (size_t)nr >= game->args.rows ||
-              (size_t)nc >= game->args.cols)
+          if (nr < 0 || nc < 0 || (uintmax_t)nr >= game->args.rows ||
+              (uintmax_t)nc >= game->args.cols)
             break;
-          if (TTT_GAME_GET(game, (size_t)nr, (size_t)nc) != player)
+          if (TTT_GAME_GET(game, (uintmax_t)nr, (uintmax_t)nc) != player)
             break;
           count++;
         }
@@ -98,8 +98,8 @@ void ttt_game_check(ttt_game * game) {
     }
   }
 
-  for (size_t r = 0; r < game->args.rows; r++) {
-    for (size_t c = 0; c < game->args.cols; c++) {
+  for (uintmax_t r = 0; r < game->args.rows; r++) {
+    for (uintmax_t c = 0; c < game->args.cols; c++) {
       if (!TTT_GAME_GET(game, r, c))
         return;
     }
@@ -109,7 +109,7 @@ void ttt_game_check(ttt_game * game) {
 }
 
 void ttt_game_loop(ttt_game * game) {
-  for (size_t p = 0; p < game->args.players; p++) {
+  for (uintmax_t p = 0; p < game->args.players; p++) {
     game->row = game->col = 0;
     ttt_game_print(game);
     ttt_game_check(game);

@@ -9,8 +9,8 @@
 typedef struct ttt_game {
   bool end;
   ttt_args args;
-  size_t * grid;
-  size_t len, row, col, winner;
+  uintmax_t * grid;
+  uintmax_t len, row, col, winner;
 } ttt_game;
 
 void ttt_game_loop(ttt_game * game);

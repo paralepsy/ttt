@@ -1,9 +1,6 @@
 #include "args.h"
 
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <inttypes.h>
 #include <string.h>
 
 #include "util.h"
@@ -39,6 +36,7 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
   ttt_args args = {3, 3, 3, 2};
   const char * current = NULL;
   const char * next = NULL;
+  char * endptr = NULL;
   int i = 1;
 
   for (; i < argc; i++) {
@@ -54,29 +52,29 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
     } else if (!strcmp(current, "--cols")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.cols = (size_t)atoi(next);
-      if (!args.cols)
+      args.cols = strtoumax(next, &endptr, 0);
+      if (*endptr != '\0')
         goto bad_value;
       i++;
     } else if (!strcmp(current, "--rows")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.rows = (size_t)atoi(next);
-      if (!args.rows)
+      args.rows = strtoumax(next, &endptr, 0);
+      if (*endptr != '\0')
         goto bad_value;
       i++;
     } else if (!strcmp(current, "--win")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.win = (size_t)atoi(next);
-      if (!args.win)
+      args.win = strtoumax(next, &endptr, 0);
+      if (*endptr != '\0')
         goto bad_value;
       i++;
     } else if (!strcmp(current, "--players")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.players = (size_t)atoi(next);
-      if (!args.players)
+      args.players = strtoumax(next, &endptr, 0);
+      if (*endptr != '\0')
         goto bad_value;
       i++;
     } else {
