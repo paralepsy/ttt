@@ -78,7 +78,8 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
         goto bad_value;
       i++;
     } else
-      ttt_errorf("argument #%d '%s' is unrecognized", i, current);
+      ttt_errorf("argument #%d '" ITALIC "%s" RESET "' is unrecognized", i,
+                 current);
   }
 
   if (!args.cols || !args.rows || !args.win || !args.players)
@@ -89,12 +90,13 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
   return args;
 
 bad_argc:
-  ttt_errorf("argument #%d '%s' should be followed by a number", i, current);
+  ttt_errorf("argument #%d '" ITALIC "%s" RESET
+             "' should be followed by a number",
+             i, current);
 
 bad_value:
-  ttt_errorf(
-      "argument #%d '%s' should be followed by a nonzero number, got '%s'", i,
-      current, next);
-
-  return args; // to make compiler happy
+  ttt_errorf("argument #%d '" ITALIC "%s" RESET
+             "' should be followed by a nonzero number, got '" ITALIC "%s" RESET
+             "'",
+             i, current, next);
 }

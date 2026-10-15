@@ -17,10 +17,9 @@ static inline void ttt_game_set(ttt_game * game, uintmax_t row, uintmax_t col,
 }
 
 void ttt_game_print(ttt_game * game) {
-  printf("%*s", (int)(game->len), "");
+  printf("\033[2J\033[H%*s", (int)(game->len), "");
   for (uintmax_t c = 0; c < game->args.cols; c++) {
-    putchar(' ');
-    printf("%*" PRIuMAX, (int)game->len, c + 1);
+    printf(ITALIC " %*" PRIuMAX RESET, (int)game->len, c + 1);
   }
   putchar('\n');
 
@@ -36,14 +35,14 @@ void ttt_game_print(ttt_game * game) {
   }
 
   for (uintmax_t r = 0; r < game->args.rows; r++) {
-    printf("%*" PRIuMAX " │", (int)(game->len), r + 1);
+    printf(ITALIC "%*" PRIuMAX RESET " │", (int)(game->len), r + 1);
 
     for (uintmax_t c = 0; c < game->args.cols; c++) {
       if (!ttt_game_get(game, r, c))
         for (uintmax_t l = 0; l < game->len; l++)
           putchar(' ');
       else
-        printf("%*" PRIuMAX " ", (int)(game->len - 1),
+        printf(BOLD "%*" PRIuMAX RESET " ", (int)(game->len - 1),
                ttt_game_get(game, r, c));
       ttt_putstr("│");
     }
@@ -129,12 +128,13 @@ void ttt_game_loop(ttt_game * game) {
     ttt_game_check(game);
 
     if (game->end) {
-      game->winner ? printf("player %" PRIuMAX " won the game!\n", game->winner)
-                   : puts("it's a tie, folks!");
+      game->winner ? printf(BOLD "player %" PRIuMAX " won the game!\n" RESET,
+                            game->winner)
+                   : puts(ITALIC "it's a tie, folks!" RESET);
       exit(EXIT_SUCCESS);
     }
 
-    printf("player %" PRIuMAX "'s turn\n", p + 1);
+    printf("player %" PRIuMAX "'s turn\n\n", p + 1);
 
   ask_inputs:
     ttt_putstr("your move's row... ");
@@ -148,13 +148,14 @@ void ttt_game_loop(ttt_game * game) {
       goto bad_input;
     if (game->col > game->args.cols)
       goto out_of_bounds;
-    putchar('\n');
 
     if (ttt_game_get(game, game->row - 1, game->col - 1)) {
-      puts("the position you entered is already full");
+      fputs(BOLD "error: " RESET "the position you entered is already full\n\n",
+            stderr);
       goto ask_inputs;
     }
 
+    putchar('\n');
     ttt_game_set(game, game->row - 1, game->col - 1, p + 1);
   }
 
@@ -164,5 +165,6 @@ bad_input:
   ttt_error("failed to read input");
 
 out_of_bounds:
-  ttt_error("the value you entered was too high");
+  fputs(BOLD "error: " RESET "the value you entered was too high\n\n", stderr);
+  goto ask_inputs;
 }
