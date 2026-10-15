@@ -6,12 +6,12 @@
 
 #define TTT_PUTSTR(MSG) fputs(MSG, stdout)
 
-#define TTT_ERROR(MSG)                                                                             \
-  fputs(MSG "\n", stderr);                                                                         \
+#define TTT_ERROR(MSG)                                                         \
+  fputs(MSG "\n", stderr);                                                     \
   exit(EXIT_FAILURE)
 
-#define TTT_ERRORF(MSG, ...)                                                                       \
-  fprintf(stderr, MSG "\n", __VA_ARGS__);                                                          \
+#define TTT_ERRORF(MSG, ...)                                                   \
+  fprintf(stderr, MSG "\n", __VA_ARGS__);                                      \
   exit(EXIT_FAILURE)
 
 #endif

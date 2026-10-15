@@ -1,14 +1,14 @@
 #ifndef TTT_ARGS_H
 #define TTT_ARGS_H
 
-#include <stdint.h>
+#include <stddef.h>
 
 #ifndef TTT_VERSION
   #error "TTT_VERSION is not defined"
 #endif
 
 typedef struct ttt_args {
-  uint64_t rows, cols, win, players;
+  size_t rows, cols, win, players;
 } ttt_args;
 
 ttt_args ttt_args_parse(const int argc, const char * const * argv);

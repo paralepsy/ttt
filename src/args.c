@@ -37,7 +37,6 @@ void ttt_args_help(const char * cmd) {
 
 ttt_args ttt_args_parse(const int argc, const char * const * argv) {
   ttt_args args = {3, 3, 3, 2};
-  char * endptr = 0;
   const char * current = NULL;
   const char * next = NULL;
   int i = 1;
@@ -55,30 +54,30 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
     } else if (!strcmp(current, "--cols")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.cols = (uint64_t)strtoull(next, &endptr, 0);
-      if (*endptr != '\0')
-        goto bad_endptr;
+      args.cols = (size_t)atoi(next);
+      if (!args.cols)
+        goto bad_value;
       i++;
     } else if (!strcmp(current, "--rows")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.rows = (uint64_t)strtoull(next, &endptr, 0);
-      if (*endptr != '\0')
-        goto bad_endptr;
+      args.rows = (size_t)atoi(next);
+      if (!args.rows)
+        goto bad_value;
       i++;
     } else if (!strcmp(current, "--win")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.win = (uint64_t)strtoull(next, &endptr, 0);
-      if (*endptr != '\0')
-        goto bad_endptr;
+      args.win = (size_t)atoi(next);
+      if (!args.win)
+        goto bad_value;
       i++;
     } else if (!strcmp(current, "--players")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.players = (uint64_t)strtoull(next, &endptr, 0);
-      if (*endptr != '\0')
-        goto bad_endptr;
+      args.players = (size_t)atoi(next);
+      if (!args.players)
+        goto bad_value;
       i++;
     } else {
       TTT_ERRORF("argument #%d '%s' is unrecognized", i, current);
@@ -96,6 +95,8 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
 bad_argc:
   TTT_ERRORF("argument #%d '%s' should be followed by a number", i, current);
 
-bad_endptr:
-  TTT_ERRORF("argument #%d '%s' should be followed by a number, got '%s'", i, current, next);
+bad_value:
+  TTT_ERRORF(
+      "argument #%d '%s' should be followed by a nonzero number, got '%s'", i,
+      current, next);
 }

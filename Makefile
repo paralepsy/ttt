@@ -15,14 +15,14 @@ all: $(TARGET)
 $(TARGET): $(OBJS) | $(BLD_DIR)
 	$(CC) $(CFLAGS) $^ -o $@
 
-$(BLD_DIR)/%.o: $(SRC_DIR)/%.c format | $(BLD_DIR)
+$(BLD_DIR)/%.o: $(SRC_DIR)/%.c | format
 	$(CC) $(CFLAGS) -c $< -o $@
+
+format: | $(BLD_DIR)
+	clang-format -i $(FORMAT_FILES)
 
 $(BLD_DIR):
 	mkdir -p $(BLD_DIR)
-
-format:
-	clang-format -i $(FORMAT_FILES)
 
 clean:
 	rm -rf $(BLD_DIR)

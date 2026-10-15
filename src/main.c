@@ -1,11 +1,22 @@
-#include <inttypes.h>
-#include <stdio.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 #include "args.h"
+#include "game.h"
+#include "util.h"
 
 int main(const int argc, const char * const * argv) {
-  ttt_args args = ttt_args_parse(argc, argv);
-  printf("cols = %" PRIu64 ", rows = %" PRIu64 ", win = %" PRIu64 ", players = %" PRIu64 "\n",
-         args.cols, args.rows, args.win, args.players);
+  ttt_game game = {.args = ttt_args_parse(argc, argv)};
+  game.len = snprintf(NULL, 0, "%zu", game.args.players);
+  game.grid = calloc(game.args.rows * game.args.cols, sizeof(size_t));
+  if (!game.grid) {
+    TTT_ERROR("failed to allocate memory for grid");
+  }
+
+  while (1) {
+    ttt_game_loop(&game);
+  }
+
   return 0;
 }
