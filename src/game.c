@@ -1,5 +1,6 @@
 #include "game.h"
 
+#include <inttypes.h>
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -30,7 +31,7 @@ void ttt_game_print(ttt_game * game) {
         for (uintmax_t l = 0; l < game->len; l++)
           putchar(' ');
       else
-        printf("%*zu", (int)game->len, TTT_GAME_GET(game, r, c));
+        printf("%*" PRIuMAX "", (int)game->len, TTT_GAME_GET(game, r, c));
       TTT_PUTSTR("│");
     }
 
@@ -115,23 +116,23 @@ void ttt_game_loop(ttt_game * game) {
     ttt_game_check(game);
 
     if (game->end) {
-      game->winner ? printf("player %zu won the game!\n", game->winner)
+      game->winner ? printf("player %" PRIuMAX " won the game!\n", game->winner)
                    : puts("it's a tie, folks!");
       exit(EXIT_SUCCESS);
     }
 
-    printf("player %zu's turn\n", p + 1);
+    printf("player %" PRIuMAX "'s turn\n", p + 1);
 
   ask_inputs:
     TTT_PUTSTR("your move's row... ");
-    if (scanf("%zu", &game->row) != 1)
+    if (scanf("%" SCNuMAX "", &game->row) != 1)
       goto bad_input;
     if (game->row > game->args.rows)
       goto out_of_bounds;
     putchar('\n');
 
     TTT_PUTSTR("your move's col... ");
-    if (scanf("%zu", &game->col) != 1)
+    if (scanf("%" SCNuMAX "", &game->col) != 1)
       goto bad_input;
     if (game->col > game->args.cols)
       goto out_of_bounds;
