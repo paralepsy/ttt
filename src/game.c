@@ -6,33 +6,38 @@
 
 #include "util.h"
 
-#define TTT_GAME_GET(GAME, ROW, COL)                                           \
-  (GAME)->grid[(ROW) * (GAME)->args.cols + (COL)]
-#define TTT_GAME_SET(GAME, ROW, COL, NEW)                                      \
-  (GAME)->grid[(ROW) * (GAME)->args.cols + (COL)] = (NEW)
+static inline uintmax_t ttt_game_get(ttt_game * game, uintmax_t row,
+                                     uintmax_t col) {
+  return game->grid[row * game->args.cols + col];
+}
+
+static inline void ttt_game_set(ttt_game * game, uintmax_t row, uintmax_t col,
+                                uintmax_t new) {
+  game->grid[row * game->args.cols + col] = new;
+}
 
 void ttt_game_print(ttt_game * game) {
   for (uintmax_t c = 0; c < game->args.cols; c++) {
     if (!c)
-      TTT_PUTSTR("┌");
+      ttt_putstr("┌");
     for (uintmax_t l = 0; l < game->len; l++)
-      TTT_PUTSTR("─");
+      ttt_putstr("─");
     if (c < game->args.cols - 1)
-      TTT_PUTSTR("┬");
+      ttt_putstr("┬");
     else
-      TTT_PUTSTR("┐\n");
+      ttt_putstr("┐\n");
   }
 
   for (uintmax_t r = 0; r < game->args.rows; r++) {
-    TTT_PUTSTR("│");
+    ttt_putstr("│");
 
     for (uintmax_t c = 0; c < game->args.cols; c++) {
-      if (!TTT_GAME_GET(game, r, c))
+      if (!ttt_game_get(game, r, c))
         for (uintmax_t l = 0; l < game->len; l++)
           putchar(' ');
       else
-        printf("%*" PRIuMAX "", (int)game->len, TTT_GAME_GET(game, r, c));
-      TTT_PUTSTR("│");
+        printf("%*" PRIuMAX "", (int)game->len, ttt_game_get(game, r, c));
+      ttt_putstr("│");
     }
 
     putchar('\n');
@@ -40,24 +45,24 @@ void ttt_game_print(ttt_game * game) {
     if (r < game->args.rows - 1) {
       for (uintmax_t c = 0; c < game->args.cols; c++) {
         if (!c)
-          TTT_PUTSTR("├");
+          ttt_putstr("├");
         for (uintmax_t l = 0; l < game->len; l++)
-          TTT_PUTSTR("─");
+          ttt_putstr("─");
         if (c < game->args.cols - 1)
-          TTT_PUTSTR("┼");
+          ttt_putstr("┼");
         else
-          TTT_PUTSTR("┤\n");
+          ttt_putstr("┤\n");
       }
     } else {
       for (uintmax_t c = 0; c < game->args.cols; c++) {
         if (!c)
-          TTT_PUTSTR("└");
+          ttt_putstr("└");
         for (uintmax_t l = 0; l < game->len; l++)
-          TTT_PUTSTR("─");
+          ttt_putstr("─");
         if (c < game->args.cols - 1)
-          TTT_PUTSTR("┴");
+          ttt_putstr("┴");
         else
-          TTT_PUTSTR("┘\n");
+          ttt_putstr("┘\n");
       }
     }
   }
@@ -71,7 +76,7 @@ void ttt_game_check(ttt_game * game) {
 
   for (uintmax_t r = 0; r < game->args.rows; r++) {
     for (uintmax_t c = 0; c < game->args.cols; c++) {
-      player = TTT_GAME_GET(game, r, c);
+      player = ttt_game_get(game, r, c);
       if (!player)
         continue;
 
@@ -85,7 +90,7 @@ void ttt_game_check(ttt_game * game) {
           if (nr < 0 || nc < 0 || (uintmax_t)nr >= game->args.rows ||
               (uintmax_t)nc >= game->args.cols)
             break;
-          if (TTT_GAME_GET(game, (uintmax_t)nr, (uintmax_t)nc) != player)
+          if (ttt_game_get(game, (uintmax_t)nr, (uintmax_t)nc) != player)
             break;
           count++;
         }
@@ -101,7 +106,7 @@ void ttt_game_check(ttt_game * game) {
 
   for (uintmax_t r = 0; r < game->args.rows; r++) {
     for (uintmax_t c = 0; c < game->args.cols; c++) {
-      if (!TTT_GAME_GET(game, r, c))
+      if (!ttt_game_get(game, r, c))
         return;
     }
   }
@@ -124,33 +129,33 @@ void ttt_game_loop(ttt_game * game) {
     printf("player %" PRIuMAX "'s turn\n", p + 1);
 
   ask_inputs:
-    TTT_PUTSTR("your move's row... ");
+    ttt_putstr("your move's row... ");
     if (scanf("%" SCNuMAX "", &game->row) != 1)
       goto bad_input;
     if (game->row > game->args.rows)
       goto out_of_bounds;
     putchar('\n');
 
-    TTT_PUTSTR("your move's col... ");
+    ttt_putstr("your move's col... ");
     if (scanf("%" SCNuMAX "", &game->col) != 1)
       goto bad_input;
     if (game->col > game->args.cols)
       goto out_of_bounds;
     putchar('\n');
 
-    if (TTT_GAME_GET(game, game->row - 1, game->col - 1)) {
+    if (ttt_game_get(game, game->row - 1, game->col - 1)) {
       puts("the position you entered is already full");
       goto ask_inputs;
     }
 
-    TTT_GAME_SET(game, game->row - 1, game->col - 1, p + 1);
+    ttt_game_set(game, game->row - 1, game->col - 1, p + 1);
   }
 
   return;
 
 bad_input:
-  TTT_ERROR("failed to read input");
+  ttt_error("failed to read input");
 
 out_of_bounds:
-  TTT_ERROR("the value you entered was too high");
+  ttt_error("the value you entered was too high");
 }

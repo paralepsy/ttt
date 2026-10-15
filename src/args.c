@@ -77,24 +77,24 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
       if (*endptr != '\0')
         goto bad_value;
       i++;
-    } else {
-      TTT_ERRORF("argument #%d '%s' is unrecognized", i, current);
-    }
+    } else
+      ttt_errorf("argument #%d '%s' is unrecognized", i, current);
   }
 
-  if (!args.cols || !args.rows || !args.win || !args.players) {
-    TTT_ERROR("board dimensions, win streak or player count cannot be 0");
-  } else if (args.win > args.cols && args.win > args.rows) {
-    TTT_ERROR("win streak is larger than the dimensions of the board");
-  }
+  if (!args.cols || !args.rows || !args.win || !args.players)
+    ttt_error("board dimensions, win streak or player count cannot be 0");
+  else if (args.win > args.cols && args.win > args.rows)
+    ttt_error("win streak is larger than the dimensions of the board");
 
   return args;
 
 bad_argc:
-  TTT_ERRORF("argument #%d '%s' should be followed by a number", i, current);
+  ttt_errorf("argument #%d '%s' should be followed by a number", i, current);
 
 bad_value:
-  TTT_ERRORF(
+  ttt_errorf(
       "argument #%d '%s' should be followed by a nonzero number, got '%s'", i,
       current, next);
+
+  return args; // to make compiler happy
 }
