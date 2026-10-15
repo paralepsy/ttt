@@ -36,7 +36,8 @@ void ttt_game_print(ttt_game * game) {
         for (uintmax_t l = 0; l < game->len; l++)
           putchar(' ');
       else
-        printf("%*" PRIuMAX "", (int)game->len, ttt_game_get(game, r, c));
+        printf("%*" PRIuMAX " ", (int)(game->len - 1),
+               ttt_game_get(game, r, c));
       ttt_putstr("│");
     }
 
