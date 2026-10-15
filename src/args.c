@@ -23,16 +23,16 @@ void ttt_args_help(const char * cmd) {
   puts("\t\tprint the version and exit");
 
   puts("\t--cols <number>");
-  puts("\t\tcols to be in the board");
+  puts("\t\tcols to be in the board (defaults to 3)");
 
   puts("\t--rows <number>");
-  puts("\t\trows to be in the board");
+  puts("\t\trows to be in the board (defaults to 3)");
 
   puts("\t--win <number>");
-  puts("\t\tstreak needed to win");
+  puts("\t\tstreak needed to win (defaults to 3)");
 
   puts("\t--players <number>");
-  puts("\t\tplayers participating");
+  puts("\t\tplayers participating (defaults to 2)");
 }
 
 ttt_args ttt_args_parse(const int argc, const char * const * argv) {
