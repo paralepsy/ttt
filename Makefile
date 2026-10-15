@@ -33,6 +33,10 @@ install: $(TARGET)
 	cp $(TARGET) $(PREFIX)/ttt
 	chmod 755 $(PREFIX)/ttt
 
+install_link: $(TARGET)
+	mkdir -p $(PREFIX)
+	ln -sf $(CURDIR)/$(TARGET) $(PREFIX)/ttt
+
 uninstall:
 	rm -f $(PREFIX)/ttt
 
