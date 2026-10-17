@@ -121,6 +121,30 @@ void ttt_game_check(ttt_game * game) {
   game->end = 1;
 }
 
+bool ttt_game_move(ttt_game * game, uintmax_t player) {
+  while (game->args.down_gravity && game->row + 1 < game->args.rows &&
+         !ttt_game_get(game, game->row + 1, game->col))
+    game->row++;
+
+  while (game->args.up_gravity && game->row > 0 &&
+         !ttt_game_get(game, game->row - 1, game->col))
+    game->row--;
+
+  while (game->args.right_gravity && game->col + 1 < game->args.cols &&
+         !ttt_game_get(game, game->row, game->col + 1))
+    game->col++;
+
+  while (game->args.left_gravity && game->col > 0 &&
+         !ttt_game_get(game, game->row, game->col - 1))
+    game->col--;
+
+  if (ttt_game_get(game, game->row, game->col))
+    return false;
+
+  ttt_game_set(game, game->row, game->col, player);
+  return true;
+}
+
 void ttt_game_loop(ttt_game * game) {
   for (uintmax_t p = 0; p < game->args.players; p++) {
     game->row = game->col = 0;
@@ -140,23 +164,23 @@ void ttt_game_loop(ttt_game * game) {
     ttt_putstr("your move's row... ");
     if (scanf("%" SCNuMAX "", &game->row) != 1)
       goto bad_input;
-    if (game->row > game->args.rows)
+    if (!game->row || game->row > game->args.rows)
       goto out_of_bounds;
 
     ttt_putstr("your move's col... ");
     if (scanf("%" SCNuMAX "", &game->col) != 1)
       goto bad_input;
-    if (game->col > game->args.cols)
+    if (!game->col || game->col > game->args.cols)
       goto out_of_bounds;
 
-    if (ttt_game_get(game, game->row - 1, game->col - 1)) {
+    game->row--;
+    game->col--;
+
+    if (!ttt_game_move(game, p + 1)) {
       fputs(BOLD "error: " RESET "the position you entered is already full\n\n",
             stderr);
       goto ask_inputs;
     }
-
-    putchar('\n');
-    ttt_game_set(game, game->row - 1, game->col - 1, p + 1);
   }
 
   return;
@@ -165,6 +189,8 @@ bad_input:
   ttt_error("failed to read input");
 
 out_of_bounds:
-  fputs(BOLD "error: " RESET "the value you entered was too high\n\n", stderr);
+  fputs(BOLD "error: " RESET
+             "the value you entered was too high or too low\n\n",
+        stderr);
   goto ask_inputs;
 }

@@ -1,6 +1,7 @@
 #ifndef TTT_ARGS_H
 #define TTT_ARGS_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #ifndef TTT_VERSION
@@ -8,6 +9,7 @@
 #endif
 
 typedef struct ttt_args {
+  bool left_gravity, right_gravity, up_gravity, down_gravity;
   uintmax_t rows, cols, win, players;
 } ttt_args;
 

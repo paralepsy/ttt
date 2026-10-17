@@ -30,10 +30,22 @@ void ttt_args_help(const char * cmd) {
 
   puts("\t--players <number>");
   puts("\t\tplayers participating (defaults to 2)");
+
+  puts("\t--up-gravity");
+  puts("\t\ttoggle the gravitation of pieces upwards");
+
+  puts("\t--down-gravity");
+  puts("\t\ttoggle the gravitation of pieces downwards");
+
+  puts("\t--right-gravity");
+  puts("\t\ttoggle the gravitation of pieces rightwards");
+
+  puts("\t--left-gravity");
+  puts("\t\ttoggle the gravitation of pieces leftwards");
 }
 
 ttt_args ttt_args_parse(const int argc, const char * const * argv) {
-  ttt_args args = {3, 3, 3, 2};
+  ttt_args args = {.rows = 3, .cols = 3, .win = 3, .players = 2};
   const char * current = NULL;
   const char * next = NULL;
   char * endptr = NULL;
@@ -77,7 +89,15 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
       if (*endptr != '\0')
         goto bad_value;
       i++;
-    } else
+    } else if (!strcmp(current, "--up-gravity"))
+      args.up_gravity = !args.up_gravity;
+    else if (!strcmp(current, "--down-gravity"))
+      args.down_gravity = !args.down_gravity;
+    else if (!strcmp(current, "--right-gravity"))
+      args.right_gravity = !args.right_gravity;
+    else if (!strcmp(current, "--left-gravity"))
+      args.left_gravity = !args.left_gravity;
+    else
       ttt_errorf("argument #%d '" ITALIC "%s" RESET "' is unrecognized", i,
                  current);
   }
