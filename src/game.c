@@ -146,8 +146,12 @@ bool ttt_game_move(ttt_game * game, uintmax_t player) {
 }
 
 void ttt_game_loop(ttt_game * game) {
+  static bool vertical, horizontal;
+  vertical = game->args.up_gravity || game->args.down_gravity;
+  horizontal = game->args.right_gravity || game->args.left_gravity;
+
   for (uintmax_t p = 0; p < game->args.players; p++) {
-    game->row = game->col = 0;
+    game->row = game->col = 1;
     ttt_game_print(game);
     ttt_game_check(game);
 
@@ -161,17 +165,21 @@ void ttt_game_loop(ttt_game * game) {
     printf("player %" PRIuMAX "'s turn\n\n", p + 1);
 
   ask_inputs:
-    ttt_putstr("your move's row... ");
-    if (scanf("%" SCNuMAX "", &game->row) != 1)
-      goto bad_input;
-    if (!game->row || game->row > game->args.rows)
-      goto out_of_bounds;
+    if (!vertical || horizontal) {
+      ttt_putstr("your move's row... ");
+      if (scanf("%" SCNuMAX "", &game->row) != 1)
+        goto bad_input;
+      if (!game->row || game->row > game->args.rows)
+        goto out_of_bounds;
+    }
 
-    ttt_putstr("your move's col... ");
-    if (scanf("%" SCNuMAX "", &game->col) != 1)
-      goto bad_input;
-    if (!game->col || game->col > game->args.cols)
-      goto out_of_bounds;
+    if (!horizontal || vertical) {
+      ttt_putstr("your move's col... ");
+      if (scanf("%" SCNuMAX "", &game->col) != 1)
+        goto bad_input;
+      if (!game->col || game->col > game->args.cols)
+        goto out_of_bounds;
+    }
 
     game->row--;
     game->col--;

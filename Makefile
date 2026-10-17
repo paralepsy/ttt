@@ -26,7 +26,7 @@ $(BLD_DIR):
 	mkdir -p $(BLD_DIR)
 
 clean:
-	rm -rf $(BLD_DIR)
+	rm -rf $(BLD_DIR) compile_commands.json
 
 install: $(TARGET)
 	mkdir -p $(PREFIX)

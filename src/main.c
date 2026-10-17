@@ -17,6 +17,4 @@ int main(const int argc, const char * const * argv) {
   while (1) {
     ttt_game_loop(&game);
   }
-
-  return 0;
 }
