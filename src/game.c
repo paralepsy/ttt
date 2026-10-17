@@ -17,6 +17,9 @@ static inline void ttt_game_set(ttt_game * game, uintmax_t row, uintmax_t col,
 }
 
 void ttt_game_print(ttt_game * game) {
+  static uintmax_t player = 0;
+  static ttt_color color = {0};
+
   printf("\033[2J\033[H%*s", (int)(game->len), "");
   for (uintmax_t c = 0; c < game->args.cols; c++) {
     printf(ITALIC " %*" PRIuMAX RESET, (int)game->len, c + 1);
@@ -38,12 +41,16 @@ void ttt_game_print(ttt_game * game) {
     printf(ITALIC "%*" PRIuMAX RESET " │", (int)(game->len), r + 1);
 
     for (uintmax_t c = 0; c < game->args.cols; c++) {
-      if (!ttt_game_get(game, r, c))
+      player = ttt_game_get(game, r, c);
+      if (!player)
         for (uintmax_t l = 0; l < game->len; l++)
           putchar(' ');
-      else
-        printf(BOLD "%*" PRIuMAX RESET " ", (int)(game->len - 1),
-               ttt_game_get(game, r, c));
+      else {
+        color = game->player_colors[player - 1];
+        printf("\x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%*" PRIuMAX RESET
+               " ",
+               color.r, color.g, color.b, (int)(game->len - 1), player);
+      }
       ttt_putstr("│");
     }
 
