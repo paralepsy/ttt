@@ -18,11 +18,14 @@ int main(const int argc, const char * const * argv) {
   if (!game.grid || !game.player_colors)
     ttt_error("failed to allocate memory", game.args);
 
-  srand(time(NULL) ^ getpid());
+  unsigned int seed;
+  if (getentropy(&seed, sizeof(seed)))
+    seed = time(NULL) ^ getpid();
+  srand(seed);
+
   for (uintmax_t p = 0; p < game.args.players; p++)
     game.player_colors[p] = ttt_color_random();
 
-  while (1) {
+  while (1)
     ttt_game_loop(&game);
-  }
 }

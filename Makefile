@@ -1,4 +1,4 @@
-CFLAGS := -std=c99 -Wall -Wextra -Wpedantic -DTTT_VERSION=\"1.0.0\"
+CFLAGS := -std=c99 -Wall -Wextra -Wpedantic -D_GNU_SOURCE -DTTT_VERSION=\"1.0.0\"
 
 SRC_DIR := src
 BLD_DIR := build
