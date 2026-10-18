@@ -9,7 +9,8 @@
 #endif
 
 typedef struct ttt_args {
-  bool left_gravity, right_gravity, up_gravity, down_gravity;
+  bool left_gravity, right_gravity, up_gravity, down_gravity, show_numbers,
+      color;
   uintmax_t rows, cols, win, players;
 } ttt_args;
 

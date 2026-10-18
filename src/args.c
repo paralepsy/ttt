@@ -1,6 +1,7 @@
 #include "args.h"
 
 #include <inttypes.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "util.h"
@@ -10,6 +11,8 @@ void ttt_args_version(void) { puts("ttt " TTT_VERSION); }
 void ttt_args_help(const char * cmd) {
   ttt_args_version();
   puts("tic-tac-toe, on steroids!");
+  puts("this program supports the NO_COLOR standard for disabling text "
+       "formatting");
 
   printf("\n%s\n", cmd);
 
@@ -42,10 +45,18 @@ void ttt_args_help(const char * cmd) {
 
   puts("\t--left-gravity");
   puts("\t\ttoggle the gravitation of pieces leftwards");
+
+  puts("\t--show-numbers");
+  puts("\t\ttoggle whether to show numbers on moves; defaults to true if "
+       "NO_COLOR is set");
 }
 
 ttt_args ttt_args_parse(const int argc, const char * const * argv) {
-  ttt_args args = {.rows = 3, .cols = 3, .win = 3, .players = 2};
+  ttt_args args = {.rows = 3,
+                   .cols = 3,
+                   .win = 3,
+                   .players = 2,
+                   .color = getenv("NO_COLOR") ? false : true};
   const char * current = NULL;
   const char * next = NULL;
   char * endptr = NULL;
@@ -97,26 +108,30 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
       args.right_gravity = !args.right_gravity;
     else if (!strcmp(current, "--left-gravity"))
       args.left_gravity = !args.left_gravity;
+    else if (!strcmp(current, "--show-numbers"))
+      args.show_numbers = !args.show_numbers;
     else
-      ttt_errorf("argument #%d '" ITALIC "%s" RESET "' is unrecognized", i,
-                 current);
+      ttt_errorf("argument #%d '%s%s%s' is unrecognized", args, i,
+                 TTT_ITALIC(args), current, TTT_RESET(args));
   }
 
   if (!args.cols || !args.rows || !args.win || !args.players)
-    ttt_error("board dimensions, win streak or player count cannot be 0");
+    ttt_error("board dimensions, win streak or player count cannot be 0", args);
   else if (args.win > args.cols && args.win > args.rows)
-    ttt_error("win streak is larger than the dimensions of the board");
+    ttt_error("win streak is larger than the dimensions of the board", args);
+
+  if (!args.show_numbers && !args.color)
+    args.show_numbers = true;
 
   return args;
 
 bad_argc:
-  ttt_errorf("argument #%d '" ITALIC "%s" RESET
-             "' should be followed by a number",
-             i, current);
+  ttt_errorf("argument #%d '%s%s%s' should be followed by a number", args, i,
+             TTT_ITALIC(args), current, TTT_RESET(args));
 
 bad_value:
-  ttt_errorf("argument #%d '" ITALIC "%s" RESET
-             "' should be followed by a nonzero number, got '" ITALIC "%s" RESET
-             "'",
-             i, current, next);
+  ttt_errorf("argument #%d '%s%s%s' should be followed by a nonzero number, "
+             "got '%s%s%s'",
+             args, i, TTT_ITALIC(args), current, TTT_RESET(args),
+             TTT_ITALIC(args), next, TTT_RESET(args));
 }

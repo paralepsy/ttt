@@ -22,7 +22,8 @@ void ttt_game_print(ttt_game * game) {
 
   printf("\033[2J\033[H%*s", (int)(game->len), "");
   for (uintmax_t c = 0; c < game->args.cols; c++) {
-    printf(ITALIC " %*" PRIuMAX RESET, (int)game->len, c + 1);
+    printf("%s %*" PRIuMAX "%s", TTT_ITALIC(game->args), (int)game->len, c + 1,
+           TTT_RESET(game->args));
   }
   putchar('\n');
 
@@ -38,7 +39,8 @@ void ttt_game_print(ttt_game * game) {
   }
 
   for (uintmax_t r = 0; r < game->args.rows; r++) {
-    printf(ITALIC "%*" PRIuMAX RESET " │", (int)(game->len), r + 1);
+    printf("%s%*" PRIuMAX "%s │", TTT_ITALIC(game->args), (int)(game->len),
+           r + 1, TTT_RESET(game->args));
 
     for (uintmax_t c = 0; c < game->args.cols; c++) {
       player = ttt_game_get(game, r, c);
@@ -46,10 +48,19 @@ void ttt_game_print(ttt_game * game) {
         for (uintmax_t l = 0; l < game->len; l++)
           putchar(' ');
       else {
-        color = game->player_colors[player - 1];
-        printf("\x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%*" PRIuMAX RESET
-               " ",
-               color.r, color.g, color.b, (int)(game->len - 1), player);
+        if (game->args.color) {
+          color = game->player_colors[player - 1];
+          if (game->args.show_numbers)
+            printf("\x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%*" PRIuMAX
+                   "%s ",
+                   color.r, color.g, color.b, (int)(game->len - 1), player,
+                   TTT_RESET(game->args));
+          else
+            printf("\x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%*c%s ", color.r,
+                   color.g, color.b, (int)(game->len - 1), '#',
+                   TTT_RESET(game->args));
+        } else
+          printf("%*" PRIuMAX " ", (int)game->len - 1, player);
       }
       ttt_putstr("│");
     }
@@ -154,6 +165,7 @@ bool ttt_game_move(ttt_game * game, uintmax_t player) {
 
 void ttt_game_loop(ttt_game * game) {
   static bool vertical, horizontal;
+  static ttt_color color;
   vertical = game->args.up_gravity || game->args.down_gravity;
   horizontal = game->args.right_gravity || game->args.left_gravity;
 
@@ -163,13 +175,26 @@ void ttt_game_loop(ttt_game * game) {
     ttt_game_check(game);
 
     if (game->end) {
-      game->winner ? printf(BOLD "player %" PRIuMAX " won the game!\n" RESET,
-                            game->winner)
-                   : puts(ITALIC "it's a tie, folks!" RESET);
+      game->winner
+          ? printf("%splayer %" PRIuMAX " won the game!%s\n",
+                   TTT_BOLD(game->args), game->winner, TTT_RESET(game->args))
+          : printf("%sit's a tie, folks!%s", TTT_ITALIC(game->args),
+                   TTT_RESET(game->args));
       exit(EXIT_SUCCESS);
     }
 
-    printf("player %" PRIuMAX "'s turn\n\n", p + 1);
+    if (game->args.color) {
+      color = game->player_colors[p];
+      if (game->args.show_numbers)
+        printf("player \x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%" PRIuMAX
+               "%s's turn\n\n",
+               color.r, color.g, color.b, p + 1, TTT_RESET(game->args));
+      else
+        printf("player \x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8
+               "m%c%s's turn\n\n",
+               color.r, color.g, color.b, '#', TTT_RESET(game->args));
+    } else
+      printf("player %" PRIuMAX "'s turn\n\n", p + 1);
 
   ask_inputs:
     if (!vertical || horizontal) {
@@ -192,8 +217,8 @@ void ttt_game_loop(ttt_game * game) {
     game->col--;
 
     if (!ttt_game_move(game, p + 1)) {
-      fputs(BOLD "error: " RESET "the position you entered is already full\n\n",
-            stderr);
+      fprintf(stderr, "%serror: %sthe position you entered is already full\n\n",
+              TTT_BOLD(game->args), TTT_RESET(game->args));
       goto ask_inputs;
     }
   }
@@ -201,11 +226,11 @@ void ttt_game_loop(ttt_game * game) {
   return;
 
 bad_input:
-  ttt_error("failed to read input");
+  ttt_error("failed to read input", game->args);
 
 out_of_bounds:
-  fputs(BOLD "error: " RESET
-             "the value you entered was too high or too low\n\n",
-        stderr);
+  fprintf(stderr,
+          "%serror: %sthe value you entered was too high or too low\n\n",
+          TTT_BOLD(game->args), TTT_RESET(game->args));
   goto ask_inputs;
 }

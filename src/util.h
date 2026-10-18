@@ -6,26 +6,28 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define BOLD "\033[1m"
-#define ITALIC "\033[3m"
-#define RESET "\033[0m"
+#include "args.h"
+
+#define TTT_BOLD(ARGS) ARGS.color ? "\033[1m" : ""
+#define TTT_ITALIC(ARGS) ARGS.color ? "\033[3m" : ""
+#define TTT_RESET(ARGS) ARGS.color ? "\033[0m" : ""
 
 static inline void ttt_putstr(const char * msg) { fputs(msg, stdout); }
 
-__attribute__((noreturn)) static inline void ttt_error(const char * msg) {
-  fputs(BOLD "error: " RESET, stderr);
-  fputs(msg, stderr);
-  fputc('\n', stderr);
+__attribute__((noreturn)) static inline void ttt_error(const char * msg,
+                                                       const ttt_args args) {
+  fprintf(stderr, "%serror: %s%s\n", TTT_BOLD(args), TTT_RESET(args), msg);
   exit(EXIT_FAILURE);
 }
 
-__attribute__((noreturn)) static inline void ttt_errorf(const char * msg, ...) {
-  va_list args;
-  va_start(args, msg);
-  fputs(BOLD "error: " RESET, stderr);
-  vfprintf(stderr, msg, args);
+__attribute__((noreturn)) static inline void
+ttt_errorf(const char * msg, const ttt_args args, ...) {
+  va_list vargs;
+  va_start(vargs, args);
+  fprintf(stderr, "%serror: %s", TTT_BOLD(args), TTT_RESET(args));
+  vfprintf(stderr, msg, vargs);
   fputc('\n', stderr);
-  va_end(args);
+  va_end(vargs);
   exit(EXIT_FAILURE);
 }
 

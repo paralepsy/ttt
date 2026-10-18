@@ -16,7 +16,7 @@ int main(const int argc, const char * const * argv) {
   game.player_colors = calloc(game.args.players, sizeof(ttt_color));
 
   if (!game.grid || !game.player_colors)
-    ttt_error("failed to allocate memory");
+    ttt_error("failed to allocate memory", game.args);
 
   srand(time(NULL) ^ getpid());
   for (uintmax_t p = 0; p < game.args.players; p++)
