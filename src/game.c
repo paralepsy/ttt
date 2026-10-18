@@ -50,14 +50,14 @@ void ttt_game_print(ttt_game * game) {
       else {
         if (game->args.color) {
           color = game->player_colors[player - 1];
-          if (game->args.show_numbers)
+          if (!game->args.symbol)
             printf("\x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%*" PRIuMAX
                    "%s ",
                    color.r, color.g, color.b, (int)(game->len - 1), player,
                    TTT_RESET(game->args));
           else
-            printf("\x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%*c%s ", color.r,
-                   color.g, color.b, (int)(game->len - 1), '#',
+            printf("\x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%*s%s ", color.r,
+                   color.g, color.b, (int)(game->len - 1), game->args.symbol,
                    TTT_RESET(game->args));
         } else
           printf("%*" PRIuMAX " ", (int)game->len - 1, player);
@@ -178,21 +178,22 @@ void ttt_game_loop(ttt_game * game) {
       game->winner
           ? printf("%splayer %" PRIuMAX " won the game!%s\n",
                    TTT_BOLD(game->args), game->winner, TTT_RESET(game->args))
-          : printf("%sit's a tie, folks!%s", TTT_ITALIC(game->args),
+          : printf("%sit's a tie, folks!%s\n", TTT_ITALIC(game->args),
                    TTT_RESET(game->args));
       exit(EXIT_SUCCESS);
     }
 
     if (game->args.color) {
       color = game->player_colors[p];
-      if (game->args.show_numbers)
+      if (!game->args.symbol)
         printf("player \x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%" PRIuMAX
                "%s's turn\n\n",
                color.r, color.g, color.b, p + 1, TTT_RESET(game->args));
       else
         printf("player \x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8
-               "m%c%s's turn\n\n",
-               color.r, color.g, color.b, '#', TTT_RESET(game->args));
+               "m%s%s's turn\n\n",
+               color.r, color.g, color.b, game->args.symbol,
+               TTT_RESET(game->args));
     } else
       printf("player %" PRIuMAX "'s turn\n\n", p + 1);
 

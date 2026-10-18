@@ -33,20 +33,22 @@ void ttt_args_help(const char * cmd) {
   puts("      players participating; defaults to 2");
 
   puts("  --up-gravity");
-  puts("      toggle the gravitation of pieces upwards");
+  puts("      whether to gravitate pieces upwards");
 
   puts("  --down-gravity");
-  puts("      toggle the gravitation of pieces downwards");
+  puts("      whether to gravitate pieces downwards");
 
   puts("  --right-gravity");
-  puts("      toggle the gravitation of pieces rightwards");
+  puts("      whether to gravitate pieces rightwards");
 
   puts("  --left-gravity");
-  puts("      toggle the gravitation of pieces leftwards");
+  puts("      whether to gravitate pieces leftwards");
 
-  puts("  --show-numbers");
-  puts("      toggle whether to show numbers on moves; defaults to true if "
-       "NO_COLOR is set");
+  puts("  --symbol <string>");
+  puts("      which symbol to print at moves; may be overriden by --numbers");
+
+  puts("  --numbers");
+  puts("      whether to print numbers at moves; may be overriden by --symbol");
 }
 
 ttt_args ttt_args_parse(const int argc, const char * const * argv) {
@@ -98,7 +100,14 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
       if (*endptr != '\0')
         goto bad_value;
       i++;
-    } else if (!strcmp(current, "--up-gravity"))
+    } else if (!strcmp(current, "--symbol")) {
+      if (i + 1 >= argc)
+        goto bad_argc;
+      args.symbol = next;
+      i++;
+    } else if (!strcmp(current, "--numbers"))
+      args.symbol = NULL;
+    else if (!strcmp(current, "--up-gravity"))
       args.up_gravity = !args.up_gravity;
     else if (!strcmp(current, "--down-gravity"))
       args.down_gravity = !args.down_gravity;
@@ -106,8 +115,6 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
       args.right_gravity = !args.right_gravity;
     else if (!strcmp(current, "--left-gravity"))
       args.left_gravity = !args.left_gravity;
-    else if (!strcmp(current, "--show-numbers"))
-      args.show_numbers = !args.show_numbers;
     else
       ttt_errorf("argument #%d '%s%s%s' is unrecognized", args, i,
                  TTT_ITALIC(args), current, TTT_RESET(args));
@@ -118,8 +125,8 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
   else if (args.win > args.cols && args.win > args.rows)
     ttt_error("win streak is larger than the dimensions of the board", args);
 
-  if (!args.show_numbers && !args.color)
-    args.show_numbers = true;
+  if (args.symbol && !args.color)
+    args.symbol = NULL;
 
   return args;
 
