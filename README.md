@@ -6,7 +6,7 @@ ttt is a tic-tac-toe engine. with it, you can play tic-tac-toe with any number o
 this project is licensed under the mit license. please follow it, i'm too poor to sue you.
 
 ## bugs
-due to the nature of my spaghetti code, it's probable that you'll find a few bugs. in that case, please make a issue on the repo, or a pull request if you can fix it yourself.
+due to the nature of my spaghetti code, it's probable that you'll find a few bugs. in that case, please make a issue on the repo, or a pull request if you can fix it yourself. who am i kidding, this is a personal project, hands off!
 
 ## requirements
 you'll need clang-format, since it's needed for the makefile to execute... for some reason. ttt also only supports posix/unix platforms, with no plans to support microslop windows.
@@ -63,6 +63,6 @@ ttt --rows 5 --cols 5 --players 3 --win 3
 ttt --rows 6 --cols 7 --win 4 --right-gravity
 
 # the face of god
-ttt --rows 16 --cols 16 --players 16 --left-gravity --right-gravity --down-gravity --up-gravity
+ttt --rows 9 --cols 9 --players 9 --win 9 --left-gravity --right-gravity --down-gravity --up-gravity
 ```
 and this is just the beginning, you can get up to much more shenanigans with this thing. basically any mnk game can be played using this abomination. whoever gets doom running first gets a (hypothetical) pat on the back.
