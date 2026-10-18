@@ -20,7 +20,7 @@ void ttt_game_print(ttt_game * game) {
   static uintmax_t player = 0;
   static ttt_color color = {0};
 
-  printf("\033[2J\033[H%*s", (int)game->len, "");
+  printf("\x1b[H\x1b[2J\x1b[3J%*s", (int)game->len, "");
   for (uintmax_t c = 0; c < game->args.cols; c++) {
     printf("%s %*" PRIuMAX "%s", TTT_ITALIC(game->args), (int)game->len, c + 1,
            TTT_RESET(game->args));

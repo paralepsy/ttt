@@ -8,9 +8,9 @@
 
 #include "args.h"
 
-#define TTT_BOLD(ARGS) ARGS.color ? "\033[1m" : ""
-#define TTT_ITALIC(ARGS) ARGS.color ? "\033[3m" : ""
-#define TTT_RESET(ARGS) ARGS.color ? "\033[0m" : ""
+#define TTT_BOLD(ARGS) ARGS.color ? "\x1b[1m" : ""
+#define TTT_ITALIC(ARGS) ARGS.color ? "\x1b[3m" : ""
+#define TTT_RESET(ARGS) ARGS.color ? "\x1b[0m" : ""
 
 static inline void ttt_putstr(const char * msg) { fputs(msg, stdout); }
 
