@@ -11,43 +11,41 @@ void ttt_args_version(void) { puts("ttt " TTT_VERSION); }
 void ttt_args_help(const char * cmd) {
   ttt_args_version();
   puts("tic-tac-toe, on steroids!");
-  puts("this program supports the NO_COLOR standard for disabling text "
-       "formatting");
 
   printf("\n%s\n", cmd);
 
-  puts("\t--help");
-  puts("\t\tprint this message and exit");
+  puts("  --help");
+  puts("      print this message and exit");
 
-  puts("\t--version");
-  puts("\t\tprint the version and exit");
+  puts("  --version");
+  puts("      print the version and exit");
 
-  puts("\t--cols <number>");
-  puts("\t\tcols to be in the board (defaults to 3)");
+  puts("  --cols <number>");
+  puts("      cols to be in the board; defaults to 3");
 
-  puts("\t--rows <number>");
-  puts("\t\trows to be in the board (defaults to 3)");
+  puts("  --rows <number>");
+  puts("      rows to be in the board; defaults to 3");
 
-  puts("\t--win <number>");
-  puts("\t\tstreak needed to win (defaults to 3)");
+  puts("  --win <number>");
+  puts("      streak needed to win; defaults to 3");
 
-  puts("\t--players <number>");
-  puts("\t\tplayers participating (defaults to 2)");
+  puts("  --players <number>");
+  puts("      players participating; defaults to 2");
 
-  puts("\t--up-gravity");
-  puts("\t\ttoggle the gravitation of pieces upwards");
+  puts("  --up-gravity");
+  puts("      toggle the gravitation of pieces upwards");
 
-  puts("\t--down-gravity");
-  puts("\t\ttoggle the gravitation of pieces downwards");
+  puts("  --down-gravity");
+  puts("      toggle the gravitation of pieces downwards");
 
-  puts("\t--right-gravity");
-  puts("\t\ttoggle the gravitation of pieces rightwards");
+  puts("  --right-gravity");
+  puts("      toggle the gravitation of pieces rightwards");
 
-  puts("\t--left-gravity");
-  puts("\t\ttoggle the gravitation of pieces leftwards");
+  puts("  --left-gravity");
+  puts("      toggle the gravitation of pieces leftwards");
 
-  puts("\t--show-numbers");
-  puts("\t\ttoggle whether to show numbers on moves; defaults to true if "
+  puts("  --show-numbers");
+  puts("      toggle whether to show numbers on moves; defaults to true if "
        "NO_COLOR is set");
 }
 
