@@ -20,7 +20,7 @@ void ttt_game_print(ttt_game * game) {
   static uintmax_t player = 0;
   static ttt_color color = {0};
 
-  printf("\033[2J\033[H%*s", (int)(game->len), "");
+  printf("\033[2J\033[H%*s", (int)game->len, "");
   for (uintmax_t c = 0; c < game->args.cols; c++) {
     printf("%s %*" PRIuMAX "%s", TTT_ITALIC(game->args), (int)game->len, c + 1,
            TTT_RESET(game->args));
@@ -29,7 +29,7 @@ void ttt_game_print(ttt_game * game) {
 
   for (uintmax_t c = 0; c < game->args.cols; c++) {
     if (!c)
-      printf("%*s ┌", (int)(game->len), "");
+      printf("%*s ┌", (int)game->len, "");
     for (uintmax_t l = 0; l < game->len; l++)
       ttt_putstr("─");
     if (c < game->args.cols - 1)
@@ -39,8 +39,8 @@ void ttt_game_print(ttt_game * game) {
   }
 
   for (uintmax_t r = 0; r < game->args.rows; r++) {
-    printf("%s%*" PRIuMAX "%s │", TTT_ITALIC(game->args), (int)(game->len),
-           r + 1, TTT_RESET(game->args));
+    printf("%s%*" PRIuMAX "%s │", TTT_ITALIC(game->args), (int)game->len, r + 1,
+           TTT_RESET(game->args));
 
     for (uintmax_t c = 0; c < game->args.cols; c++) {
       player = ttt_game_get(game, r, c);
@@ -56,7 +56,7 @@ void ttt_game_print(ttt_game * game) {
                    color.r, color.g, color.b, (int)(game->len - 1), player,
                    TTT_RESET(game->args));
           else
-            printf("\x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%*s%s ", color.r,
+            printf("\x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8 "m%*c%s ", color.r,
                    color.g, color.b, (int)(game->len - 1), game->args.symbol,
                    TTT_RESET(game->args));
         } else
@@ -70,7 +70,7 @@ void ttt_game_print(ttt_game * game) {
     if (r < game->args.rows - 1) {
       for (uintmax_t c = 0; c < game->args.cols; c++) {
         if (!c)
-          printf("%*s ├", (int)(game->len), "");
+          printf("%*s ├", (int)game->len, "");
         for (uintmax_t l = 0; l < game->len; l++)
           ttt_putstr("─");
         if (c < game->args.cols - 1)
@@ -81,7 +81,7 @@ void ttt_game_print(ttt_game * game) {
     } else {
       for (uintmax_t c = 0; c < game->args.cols; c++) {
         if (!c)
-          printf("%*s └", (int)(game->len), "");
+          printf("%*s └", (int)game->len, "");
         for (uintmax_t l = 0; l < game->len; l++)
           ttt_putstr("─");
         if (c < game->args.cols - 1)
@@ -191,7 +191,7 @@ void ttt_game_loop(ttt_game * game) {
                color.r, color.g, color.b, p + 1, TTT_RESET(game->args));
       else
         printf("player \x1b[38;2;%" PRIu8 ";%" PRIu8 ";%" PRIu8
-               "m%s%s's turn\n\n",
+               "m%c%s's turn\n\n",
                color.r, color.g, color.b, game->args.symbol,
                TTT_RESET(game->args));
     } else

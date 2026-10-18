@@ -11,7 +11,7 @@
 typedef struct ttt_args {
   bool left_gravity, right_gravity, up_gravity, down_gravity, color;
   uintmax_t rows, cols, win, players;
-  const char * symbol;
+  char symbol;
 } ttt_args;
 
 ttt_args ttt_args_parse(const int argc, const char * const * argv);

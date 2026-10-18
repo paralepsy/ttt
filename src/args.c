@@ -44,7 +44,7 @@ void ttt_args_help(const char * cmd) {
   puts("  --left-gravity");
   puts("      whether to gravitate pieces leftwards");
 
-  puts("  --symbol <string>");
+  puts("  --symbol <char>");
   puts("      which symbol to print at moves; may be overriden by --numbers");
 
   puts("  --numbers");
@@ -103,10 +103,10 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
     } else if (!strcmp(current, "--symbol")) {
       if (i + 1 >= argc)
         goto bad_argc;
-      args.symbol = next;
+      args.symbol = *next;
       i++;
     } else if (!strcmp(current, "--numbers"))
-      args.symbol = NULL;
+      args.symbol = 0;
     else if (!strcmp(current, "--up-gravity"))
       args.up_gravity = !args.up_gravity;
     else if (!strcmp(current, "--down-gravity"))
@@ -126,7 +126,7 @@ ttt_args ttt_args_parse(const int argc, const char * const * argv) {
     ttt_error("win streak is larger than the dimensions of the board", args);
 
   if (args.symbol && !args.color)
-    args.symbol = NULL;
+    args.symbol = 0;
 
   return args;
 
