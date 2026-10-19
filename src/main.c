@@ -9,7 +9,7 @@
 #include "game.h"
 #include "util.h"
 
-int main(const int argc, const char * const * argv) {
+int main(int argc, char ** argv) {
   ttt_game game = {.args = ttt_args_parse(argc, argv)};
   game.len = snprintf(NULL, 0, "%" PRIuMAX "", game.args.players) + 2;
   game.grid = calloc(game.args.rows * game.args.cols, sizeof(uintmax_t));

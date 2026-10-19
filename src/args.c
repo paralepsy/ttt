@@ -51,7 +51,7 @@ void ttt_args_help(const char * cmd) {
   puts("      whether to print numbers at moves; may be overriden by --symbol");
 }
 
-ttt_args ttt_args_parse(const int argc, const char * const * argv) {
+ttt_args ttt_args_parse(int argc, char ** argv) {
   ttt_args args = {.rows = 3,
                    .cols = 3,
                    .win = 3,

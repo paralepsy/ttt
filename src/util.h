@@ -15,13 +15,13 @@
 static inline void ttt_putstr(const char * msg) { fputs(msg, stdout); }
 
 __attribute__((noreturn)) static inline void ttt_error(const char * msg,
-                                                       const ttt_args args) {
+                                                       ttt_args args) {
   fprintf(stderr, "%serror: %s%s\n", TTT_BOLD(args), TTT_RESET(args), msg);
   exit(EXIT_FAILURE);
 }
 
-__attribute__((noreturn)) static inline void
-ttt_errorf(const char * msg, const ttt_args args, ...) {
+__attribute__((noreturn)) static inline void ttt_errorf(const char * msg,
+                                                        ttt_args args, ...) {
   va_list vargs;
   va_start(vargs, args);
   fprintf(stderr, "%serror: %s", TTT_BOLD(args), TTT_RESET(args));

@@ -14,6 +14,6 @@ typedef struct ttt_args {
   char symbol;
 } ttt_args;
 
-ttt_args ttt_args_parse(const int argc, const char * const * argv);
+ttt_args ttt_args_parse(int argc, char ** argv);
 
 #endif
