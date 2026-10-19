@@ -17,8 +17,8 @@ static inline void ttt_game_set(ttt_game * game, uintmax_t row, uintmax_t col,
 }
 
 void ttt_game_print(ttt_game * game) {
-  static uintmax_t player = 0;
-  static ttt_color color = {0};
+  uintmax_t player = 0;
+  ttt_color color = {0};
 
   printf("\x1b[H\x1b[2J\x1b[3J%*s", (int)game->len, "");
   for (uintmax_t c = 0; c < game->args.cols; c++) {
@@ -96,8 +96,8 @@ void ttt_game_print(ttt_game * game) {
 void ttt_game_check(ttt_game * game) {
   static const int8_t dr[] = {0, 1, 1, 1};
   static const int8_t dc[] = {1, 0, 1, -1};
-  static uintmax_t count = 0;
-  static uintmax_t player = 0;
+  uintmax_t count = 0;
+  uintmax_t player = 0;
 
   for (uintmax_t r = 0; r < game->args.rows; r++) {
     for (uintmax_t c = 0; c < game->args.cols; c++) {
@@ -164,8 +164,8 @@ bool ttt_game_move(ttt_game * game, uintmax_t player) {
 }
 
 void ttt_game_loop(ttt_game * game) {
-  static bool vertical, horizontal;
-  static ttt_color color;
+  bool vertical, horizontal;
+  ttt_color color;
   vertical = game->args.up_gravity || game->args.down_gravity;
   horizontal = game->args.right_gravity || game->args.left_gravity;
 
