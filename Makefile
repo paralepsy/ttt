@@ -1,43 +1,46 @@
-CFLAGS := -std=c99 -Wall -Wextra -Wpedantic -D_GNU_SOURCE -DTTT_VERSION=\"1.0.0\"
+CFLAGS = -std=c99 -Wall -Wextra -Wpedantic -D_GNU_SOURCE -DTTT_VERSION=\"1.0.0\" -MMD -MP
+PREFIX = /usr/local/bin
+BINARY = ttt
+TARGET = bld/$(BINARY)
 
-SRC_DIR := src
-BLD_DIR := build
+SRCS = $(wildcard src/*.c)
+HDRS = $(wildcard src/*.h)
+OBJS = $(patsubst src/%.c, bld/%.o, $(SRCS))
+DEPS = $(OBJS:.o=.d)
 
-TARGET := $(BLD_DIR)/ttt
-PREFIX := /usr/local/bin
+all: bld/.formatted $(TARGET)
 
-SRCS := $(wildcard $(SRC_DIR)/*.c)
-OBJS := $(patsubst $(SRC_DIR)/%.c, $(BLD_DIR)/%.o, $(SRCS))
+bld/.formatted: $(SRCS) $(HDRS) | build_dir
+	clang-format -i $(SRCS) $(HDRS)
+	@touch $@
 
-FORMAT_FILES := $(wildcard $(SRC_DIR)/*.c $(SRC_DIR)/*.h)
-
-all: $(TARGET)
-
-$(TARGET): $(OBJS) | $(BLD_DIR)
+$(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) $^ -o $@
 
-$(BLD_DIR)/%.o: $(SRC_DIR)/%.c | format
+bld/%.o: src/%.c | build_dir
 	$(CC) $(CFLAGS) -c $< -o $@
 
-format: | $(BLD_DIR)
-	clang-format -i $(FORMAT_FILES)
+-include $(DEPS)
 
-$(BLD_DIR):
-	mkdir -p $(BLD_DIR)
+format:
+	clang-format -i $(SRCS) $(HDRS)
+
+build_dir:
+	mkdir -p bld
 
 clean:
-	rm -rf $(BLD_DIR) compile_commands.json
+	rm -rf compile_commands.json bld
 
 install: $(TARGET)
 	mkdir -p $(PREFIX)
-	cp $(TARGET) $(PREFIX)/ttt
-	chmod 755 $(PREFIX)/ttt
+	cp $(TARGET) $(PREFIX)/$(BINARY)
+	chmod 755 $(PREFIX)/$(BINARY)
 
 install_link: $(TARGET)
 	mkdir -p $(PREFIX)
-	ln -sf $(CURDIR)/$(TARGET) $(PREFIX)/ttt
+	ln -sf $(abspath $(TARGET)) $(PREFIX)/$(BINARY)
 
 uninstall:
-	rm -f $(PREFIX)/ttt
+	rm -f $(PREFIX)/$(BINARY)
 
-.PHONY: all clean format install uninstall
+.PHONY: all clean format install install_link uninstall build_dir
