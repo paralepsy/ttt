@@ -57,9 +57,7 @@ ttt_args ttt_args_parse(int argc, char ** argv) {
                    .win = 3,
                    .players = 2,
                    .color = getenv("NO_COLOR") ? false : true};
-  const char * current = NULL;
-  const char * next = NULL;
-  char * endptr = NULL;
+  char * current = NULL, * next = NULL, * endptr = NULL;
   int i = 1;
 
   for (; i < argc; i++) {
@@ -76,28 +74,28 @@ ttt_args ttt_args_parse(int argc, char ** argv) {
       if (i + 1 >= argc)
         goto bad_argc;
       args.cols = strtoumax(next, &endptr, 0);
-      if (*endptr != '\0')
+      if (*endptr != '\0' || endptr == next)
         goto bad_value;
       i++;
     } else if (!strcmp(current, "--rows")) {
       if (i + 1 >= argc)
         goto bad_argc;
       args.rows = strtoumax(next, &endptr, 0);
-      if (*endptr != '\0')
+      if (*endptr != '\0' || endptr == next)
         goto bad_value;
       i++;
     } else if (!strcmp(current, "--win")) {
       if (i + 1 >= argc)
         goto bad_argc;
       args.win = strtoumax(next, &endptr, 0);
-      if (*endptr != '\0')
+      if (*endptr != '\0' || endptr == next)
         goto bad_value;
       i++;
     } else if (!strcmp(current, "--players")) {
       if (i + 1 >= argc)
         goto bad_argc;
       args.players = strtoumax(next, &endptr, 0);
-      if (*endptr != '\0')
+      if (*endptr != '\0' || endptr == next)
         goto bad_value;
       i++;
     } else if (!strcmp(current, "--symbol")) {
