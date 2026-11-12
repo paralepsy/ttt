@@ -57,7 +57,7 @@ ttt_args ttt_args_parse(int argc, char ** argv) {
                    .win = 3,
                    .players = 2,
                    .color = getenv("NO_COLOR") ? false : true};
-  char * current = NULL, * next = NULL, * endptr = NULL;
+  char *current = NULL, *next = NULL, *endptr = NULL;
   int i = 1;
 
   for (; i < argc; i++) {

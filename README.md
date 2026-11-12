@@ -9,30 +9,31 @@ this project is licensed under the mit license. please follow it, i'm too poor t
 due to the nature of my spaghetti code, it's probable that you'll find a few bugs. in that case, please make a issue on the repo, or a pull request if you can fix it yourself. who am i kidding, this is a personal project, hands off!
 
 ## requirements
-you'll need clang-format, since it's needed for the makefile to execute... for some reason. ttt also only supports posix/unix platforms, with no plans to support microslop windows.
+you'll need clang-format, since it's needed for the glued together build script to execute... for some reason. ttt also only supports posix/unix platforms, with no plans to support microslop windows.
 
 ## building
 run this command in your shell to build ttt:
 ```sh
-make
+./build build
 ```
 you can remove build artefacts using:
 ```sh
-make clean
+./build clean
 ```
 
 ## installation
+you may need sudo permissions for the following commands.
 run this command in your shell:
 ```sh
-make install
+./build install
 ```
 to create a symlink, useful for development where you need to build repeatedly:
 ```sh
-make install_link
+./build install_link
 ```
 you can uninstall using:
 ```sh
-make uninstall
+./build uninstall
 ```
 
 ## examples
