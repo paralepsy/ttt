@@ -200,6 +200,7 @@ void ttt_game_loop(ttt_game * game) {
   ask_inputs:
     if (!vertical || horizontal) {
       ttt_putstr("your move's row... ");
+      fflush(stdout);
       if (scanf("%" SCNuMAX "", &game->row) != 1)
         goto bad_input;
       if (!game->row || game->row > game->args.rows)
@@ -208,6 +209,7 @@ void ttt_game_loop(ttt_game * game) {
 
     if (!horizontal || vertical) {
       ttt_putstr("your move's col... ");
+      fflush(stdout);
       if (scanf("%" SCNuMAX "", &game->col) != 1)
         goto bad_input;
       if (!game->col || game->col > game->args.cols)
